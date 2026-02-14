@@ -1,0 +1,13 @@
+# IDE / 도구
+.claude/
+__pycache__/
+
+# 비공개 파일
+config.json
+kakaotalkBotDocs/
+prompts/*
+!prompts/.gitkeep
+
+# 백업 / 유틸리티
+*-backup.json
+convert_oamcs.py

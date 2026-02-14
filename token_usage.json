@@ -1,0 +1,228 @@
+{
+  "models": {
+    "GPT-5 mini (high)": {
+      "total_input_tokens": 25485,
+      "total_output_tokens": 276450,
+      "total_tokens": 301935,
+      "question_count": 105,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "GPT-5 nano (high)": {
+      "total_input_tokens": 25485,
+      "total_output_tokens": 510579,
+      "total_tokens": 536064,
+      "question_count": 105,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "GPT-4.1": {
+      "total_input_tokens": 25590,
+      "total_output_tokens": 2473,
+      "total_tokens": 28063,
+      "question_count": 105,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "GPT-4.1 mini": {
+      "total_input_tokens": 25590,
+      "total_output_tokens": 15429,
+      "total_tokens": 41019,
+      "question_count": 105,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "Gemini 2.5 Flash Lite (2025-09 Preview, Non-Thinking)": {
+      "total_input_tokens": 24945,
+      "total_output_tokens": 80814,
+      "total_tokens": 105759,
+      "question_count": 105,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "Gemini 2.5 Flash Lite (2025-09 Preview, 24K Thinking)": {
+      "total_input_tokens": 24945,
+      "total_output_tokens": 175370,
+      "total_tokens": 200315,
+      "question_count": 105,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "Gemini 2.5 Flash (2025-09 Preview, Non-Thinking)": {
+      "total_input_tokens": 24945,
+      "total_output_tokens": 172875,
+      "total_tokens": 197820,
+      "question_count": 105,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "GPT-4o": {
+      "total_input_tokens": 25590,
+      "total_output_tokens": 6509,
+      "total_tokens": 32099,
+      "question_count": 105,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "Gemini 2.0 Flash": {
+      "total_input_tokens": 24840,
+      "total_output_tokens": 5926,
+      "total_tokens": 30766,
+      "question_count": 105,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "Gemini 2.0 Flash Lite": {
+      "total_input_tokens": 24840,
+      "total_output_tokens": 16121,
+      "total_tokens": 40961,
+      "question_count": 105,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "GPT-5.2 (Instant)": {
+      "total_input_tokens": 25485,
+      "total_output_tokens": 1096,
+      "total_tokens": 26581,
+      "question_count": 105,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "o4-mini (high)": {
+      "total_input_tokens": 25485,
+      "total_output_tokens": 370337,
+      "total_tokens": 395822,
+      "question_count": 105,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "o3-mini (high)": {
+      "total_input_tokens": 25485,
+      "total_output_tokens": 415352,
+      "total_tokens": 440837,
+      "question_count": 105,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "Gemini 2.5 Flash (2025-09 Preview, 24K Thinking)": {
+      "total_input_tokens": 24945,
+      "total_output_tokens": 170823,
+      "total_tokens": 195768,
+      "question_count": 105,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "Gemini 3 Flash (Preview, minimal)": {
+      "total_input_tokens": 26142,
+      "total_output_tokens": 20198,
+      "total_tokens": 46340,
+      "question_count": 110,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "GPT-4.1 nano": {
+      "total_input_tokens": 25590,
+      "total_output_tokens": 22385,
+      "total_tokens": 47975,
+      "question_count": 105,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "GPT-4o mini": {
+      "total_input_tokens": 25590,
+      "total_output_tokens": 8717,
+      "total_tokens": 34307,
+      "question_count": 105,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "Gemini 3 Pro (Preview, high)": {
+      "total_input_tokens": 24127,
+      "total_output_tokens": 348638,
+      "total_tokens": 372765,
+      "question_count": 101,
+      "last_updated": "2026-02-14 16:35:44"
+    },
+    "Gemini 3 Pro (Preview, low)": {
+      "total_input_tokens": 24127,
+      "total_output_tokens": 64315,
+      "total_tokens": 88442,
+      "question_count": 101,
+      "last_updated": "2026-02-14 16:35:44"
+    },
+    "Gemini 3 Flash (Preview, high)": {
+      "total_input_tokens": 32026,
+      "total_output_tokens": 376853,
+      "total_tokens": 408879,
+      "question_count": 118,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "GPT-5.2 (medium)": {
+      "total_input_tokens": 25485,
+      "total_output_tokens": 65314,
+      "total_tokens": 90799,
+      "question_count": 105,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "GPT-5.1 Chat": {
+      "total_input_tokens": 25485,
+      "total_output_tokens": 8253,
+      "total_tokens": 33738,
+      "question_count": 105,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "Gemini 2.5 Pro (32K Thinking)": {
+      "total_input_tokens": 1250161,
+      "total_output_tokens": 738348,
+      "total_tokens": 1989811,
+      "question_count": 304,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "Gemini 3 Flash (Preview, high) [heheebot_rhino]": {
+      "total_input_tokens": 2459601,
+      "total_output_tokens": 6978031,
+      "total_tokens": 9852399,
+      "question_count": 201,
+      "last_updated": "2026-02-14 17:24:55"
+    },
+    "Gemini 2.5 Pro (32K Thinking) [heheebot_shared_v2]": {
+      "total_input_tokens": 806335,
+      "total_output_tokens": 262406,
+      "total_tokens": 1068741,
+      "question_count": 107,
+      "last_updated": "2026-02-14 17:00:25"
+    },
+    "o1 (medium)": {
+      "total_input_tokens": 25485,
+      "total_output_tokens": 168372,
+      "total_tokens": 193857,
+      "question_count": 105,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "o3 (medium)": {
+      "total_input_tokens": 25485,
+      "total_output_tokens": 200188,
+      "total_tokens": 225673,
+      "question_count": 105,
+      "last_updated": "2026-02-14 16:52:44"
+    },
+    "Gemini 3 Flash (Preview, high) [heheebot_graal]": {
+      "total_input_tokens": 1739144,
+      "total_output_tokens": 7148098,
+      "total_tokens": 9427422,
+      "question_count": 200,
+      "last_updated": "2026-02-14 17:24:20"
+    },
+    "GPT-5.1 (medium)": {
+      "total_input_tokens": 25480,
+      "total_output_tokens": 107240,
+      "total_tokens": 132720,
+      "question_count": 105,
+      "last_updated": "2026-02-14 17:46:32"
+    },
+    "Gemini 2.5 Pro (32K Thinking) [heheebot_shared_v1]": {
+      "total_input_tokens": 38113,
+      "total_output_tokens": 16953,
+      "total_tokens": 55066,
+      "question_count": 8,
+      "last_updated": "2026-02-14 16:59:32"
+    },
+    "Gemini 3 Flash (Preview, high) [붕어빵]": {
+      "total_input_tokens": 161431,
+      "total_output_tokens": 362342,
+      "total_tokens": 523773,
+      "question_count": 116,
+      "last_updated": "2026-02-14 17:47:42"
+    },
+    "Gemini 3 Flash (Preview, high) [spear]": {
+      "total_input_tokens": 102264,
+      "total_output_tokens": 261979,
+      "total_tokens": 364243,
+      "question_count": 113,
+      "last_updated": "2026-02-14 17:48:37"
+    }
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "name": "OAMCS-expert",
+  "description": "Overall Assessment of Messenger Bot Coding Skills",
+  "version": "1.0.0",
+  "template": "다음은 카카오톡봇 개발 앱인 '메신저봇R'에 관한 질문이다. 문제를 읽은 후, 적절한 응답을 고르시오. 최종적으로는 `정답: XX(숫자)`의 형태로 응답하시오.\n\n{question}\n\n반드시 `정답: XX(숫자)`의 형태로 응답하시오.",
+  "total_questions": 30,
+  "categories": [
+    {
+      "range": [
+        1,
+        10
+      ],
+      "label": "메봇R/카톡봇 기본 문제"
+    },
+    {
+      "range": [
+        11,
+        20
+      ],
+      "label": "버전 별 Rhino JS / Graal JS 지원 문제"
+    },
+    {
+      "range": [
+        21,
+        30
+      ],
+      "label": "레거시/API2 공통 객체 문제"
+    },
+    {
+      "range": [
+        31,
+        40
+      ],
+      "label": "코드 목록 중 정상/비정상 찾기"
+    },
+    {
+      "range": [
+        41,
+        50
+      ],
+      "label": "제대로 수정한 코드 찾기"
+    },
+    {
+      "range": [
+        51,
+        60
+      ],
+      "label": "API2 Message/Command 객체 프로퍼티 문제"
+    },
+    {
+      "range": [
+        61,
+        70
+      ],
+      "label": "API2 객체 문제"
+    },
+    {
+      "range": [
+        71,
+        80
+      ],
+      "label": "레거시 API response 파라미터 문제"
+    },
+    {
+      "range": [
+        81,
+        90
+      ],
+      "label": "레거시 API 객체/이벤트 리스너 문제"
+    },
+    {
+      "range": [
+        91,
+        100
+      ],
+      "label": "코드 요구사항 구현 코드 찾기"
+    }
+  ],
+  "questions": [
+    {
+      "id": 2,
+      "category": "메봇R/카톡봇 기본 문제",
+      "question": "다음 중 메신저봇R에 대한 것으로 옳은 것은?\n\n1. Google Play 스토어에 올라온 앱은 오랜 기간 업데이트되고 있지 않다.\n2. Node.js 기반으로 작성한 코드가 동작한다.\n3. 최신 버전 기준, API2는 아직 불안정하므로 레거시 API 사용을 추천한다.\n4. 카카오톡 앱의 데이터를 직접 읽어오는 방식으로 동작한다.",
+      "answer": 1
+    },
+    {
+      "id": 5,
+      "category": "메봇R/카톡봇 기본 문제",
+      "question": "다음 중 알림 기반 카카오톡 봇의 한계로 옳은 것은? (단, 현재까지 알려진 알림 내의 모든 정보가 보장된다고 가정한다.)\n\n1. 메시지가 너무 길면 전체 내용을 확인할 수 없어 메시지 당 300자까지만 인식할 수 있다.\n2. 사용자가 닉네임이나 프로필 사진을 변경했을 때 동일한 유저인지 구분하기 어렵다.\n3. 특정 사용자를 멘션할 수 없다.\n4. 이미지 등의 첨부 파일을 전송할 수 없다.",
+      "answer": 3
+    },
+    {
+      "id": 6,
+      "category": "메봇R/카톡봇 기본 문제",
+      "question": "다음 중 메신저봇R의 메인 이벤트 리스너가 호출되었을 때, 파라미터에서 제공되는 값만으로 행동을 취하거나 내용을 알 수 없는 정보는?\n\n1. 5,000자 이상의 긴 응답 전송하기\n2. 채팅을 수신한 시각 확인하기\n3. 채팅을 수신한 방의 고유 id 확인하기\n4. 채팅을 보낸 사람의 프로필 사진 확인하기",
+      "answer": 2
+    },
+    {
+      "id": 13,
+      "category": "버전 별 Rhino JS / Graal JS 지원 문제",
+      "question": "다음 중 메신저봇R 0.7.29a 버전에서 동작에 문제가 있는 문법/함수는?\n\n1. `let` 변수 선언\n2. 익명 함수\n3. `=>` (화살표 함수)\n4. 템플릿 리터럴",
+      "answer": 4
+    },
+    {
+      "id": 14,
+      "category": "버전 별 Rhino JS / Graal JS 지원 문제",
+      "question": "보기 중 메신저봇R 0.7.36a -> 0.7.38a버전으로 업데이트 후 새롭게 지원하는 문법/함수로 옳은 것을 모두 고르시오.\n\n```보기\nⓐ 옵셔널 체이닝 (`?.`)\nⓑ `Date.now()`에 ISO 형식의 타임스탬프를 넣을 때, 밀리세컨드보다 작은 시간 단위를 사용해도 동작함\nⓒ 스프레드 연산자 (`...`)\nⓓ 널 병합 연산자 (`??`)\n```\n\n1. ⓐ\n2. ⓐⓑ\n3. ⓐⓒⓓ\n4. ⓑⓒⓓ",
+      "answer": 1
+    },
+    {
+      "id": 15,
+      "category": "버전 별 Rhino JS / Graal JS 지원 문제",
+      "question": "메신저봇R의 JS 엔진에 대한 설명으로 옳은 것은?\n\n1. v0.7.36a 이하가 Rhino JS이고, v0.7.37a 이상이 Graal JS이다.\n2. v0.7.38a 이하가 Rhino JS이고, v0.7.39a 이상이 Graal JS이다.\n3. Google Play 스토어의 최신 버전에서는 Rhino JS를 사용한다.\n4. 메신저봇R은 항상 Rhino JS이고, Graal JS를 사용하는 것은 채팅 자동 응답 봇이다.",
+      "answer": 3
+    },
+    {
+      "id": 23,
+      "category": "레거시/API2 공통 객체 문제",
+      "question": "`Device.getTotalMemory()`에 대한 설명으로 옳은 것은?\n\n1. 스마트폰 전체 RAM(기기 총 메모리)을 의미한다.\n2. 메신저봇R(앱) 기준의 total memory를 의미한다.\n3. `/sdcard`의 총 저장 공간(스토리지)을 의미한다.\n4. 외장 RAM을 포함한 총 메모리 공간을 의미한다.",
+      "answer": 2
+    },
+    {
+      "id": 26,
+      "category": "레거시/API2 공통 객체 문제",
+      "question": "다음 중 `Log` 객체에 대한 설명으로 틀린 것은?\n\n1. 레거시 API에서는 제공되지 않는다.\n2. 일반 로그, 디버그 로그, 에러 로그, 경고 로그를 지원한다.\n3. `Log.info`/`Log.i` 처럼 단축 메소드를 지원한다.\n4. `Log.clear()`로 현재 스크립트에 한해 모든 로그를 삭제할 수 있다.",
+      "answer": 2
+    },
+    {
+      "id": 27,
+      "category": "레거시/API2 공통 객체 문제",
+      "question": "v0.7.40+에서 외부 모듈 없이 파일 전송을 구현하려고 한다. 다음 중 옳은 설명은?\n\n1. 메신저봇 내장 코드만으로는 파일 전송은 불가능하다.\n2. `sdcard/msgbot_media` 아래 파일만 전송 가능하고, 경로 제한이 매우 엄격하다.\n3. url, 파일 경로, base64 입력을 지원한다.\n4. 여러 개의 파일을 전송해야 하는 경우 , `files.forEach(file => MediaSender.send(target, file))`과 같은 순회 방식이 보편적이다.",
+      "answer": 2
+    },
+    {
+      "id": 33,
+      "category": "코드 목록 중 정상/비정상 찾기",
+      "question": "다음 중 메신저봇R에서 스크립트 시작 시 초기 로드를 위한 코드로 잘못된 것은?\n\n1. ```\nconst rawData = FileStream.read(\"/sdcard/botData/myData.json\");\nlet data = rawData ? JSON.parse(rawData) : \"{}\";\n```\n2. ```\nvar rawData = FileStream.read(\"/sdcard/botData/myData.json\");\nvar data = rawData ? JSON.parse(rawData) : \"{}\";\n```\n3. ```\nvar rawData;\nvar data;\nfunction onStartCompile() {\n    rawData = FileStream.read(\"/sdcard/botData/myData.json\");\n    data = rawData ? JSON.parse(rawData) : \"{}\";\n}\n```\n4. ```\nvar rawData = FileStream.read(\"/sdcard/botData/myData.json\");\nvar data = rawData ? JSON.parse(rawData) : \"{}\";\nfunction onStartCompile() {\n    rawData = null;\n    data = null;\n}\n```",
+      "answer": 3
+    },
+    {
+      "id": 35,
+      "category": "코드 목록 중 정상/비정상 찾기",
+      "question": "다음 중 메신저봇R의 API2에서 정상적으로 동작하는 코드는? (단, 제공된 코드가 코드 전문이다.)\n1. ```\nconst scriptName = \"greeting\";\nfunction onMessage(msg) {\n    if (msg.msg === \"안녕\") {\n        msg.reply(\"안녕하세요 \" + msg.sender + \"님!\");\n    }\n}\n```\n2. ```\nimport { Bot } from \"messengerbotr\";\n\nclass MyBot extends Bot {\n    constructor(...args) {\n        super(...args);\n        this.on_message(this.handle_greeting.bind(this));\n    }\n\n    async handle_greeting(message) {\n        if (message.text && message.text.trim() === \"안녕\") {\n            const user_name = message.sender && message.sender.name ? message.sender.name : \"사용자\";\n            const response_text = `안녕하세요 ${user_name}님!`;\n            await this.send_message(message.chat_id, response_text, { reply_to: message.id });\n            return true;\n        }\n    }\n}\n\nif (typeof require !== \"undefined\" && require.main === module) {\n    const bot = new MyBot({ token: \"YOUR_BOT_TOKEN\" });\n    bot.run();\n}\n```\n3. ```\nconst bot = BotManager.getCurrentBot();\nbot.on(Event.MESSAGE, msg => {\n    if (msg.content === \"안녕\") {\n        bot.send(msg.room, \"안녕하세요 \" + msg.author.name + \"님!\");\n    }\n})\n```\n4. ```\nBot.on(\"message\", function(event) {\n    if (event.message === \"안녕\") {\n        Bot.send(event.room, \"안녕하세요 \" + event.sender + \"님!\");\n    }\n});\n```",
+      "answer": 3
+    },
+    {
+      "id": 38,
+      "category": "코드 목록 중 정상/비정상 찾기",
+      "question": "메신저봇R v0.7.39a 에서 `\"https://example.com\"` HTML을 가져오려 한다.\n아래 코드 중 실패하는 코드를 모두 고르시오.\n\n```ⓐ\nconst doc = org.jsoup.Jsoup.connect(\"https://example.com\").get();\nLog.i(doc.title());\n```\n\n```ⓑ\nconst URL = java.net.URL;\nconst Scanner = java.util.Scanner;\n\nconst src = new Scanner(new URL(\"https://example.com\").openStream(), \"UTF-8\")\n  .useDelimiter(\"\\\\A\")\n  .next();\n\nLog.i(src);\n```\n\n```ⓒ\nfetch(\"https://example.com\")\n  .then(res => res.text())\n  .then(text => Log.i(text.length));\n```\n\n```ⓓ\nconst res = Http.requestSync(\"https://example.com\");\nLog.i(res);\n```\n\n1. ⓐ\n2. ⓒ\n3. ⓐⓑ\n4. ⓒⓓ",
+      "answer": 2
+    },
+    {
+      "id": 45,
+      "category": "제대로 수정한 코드 찾기",
+      "question": "메신저봇R 0.7.36a 환경에서 아래 코드를 실행하였으나 `\"공지방\"`에 메시지가 전공되지 않는다. 정상적으로 동작하게 하려면?\n\n```\nfunction response(room, msg, sender, isGroupChat, replier) {\n  if (msg === \"!공지\") {\n    replier.reply(\"공지방\", \"공지입니다\");\n  }\n}\n```\n\n1. API2로 변경한 후 `bot.send(room, text)`를 사용한다.\n2. \"공지방\" 채팅방에서 메시지를 받아야 한다.\n3. `replier.reply(\"공지방\", \"공지입니다\", false)`로 바꾼다.\n4. `Api.replyRoom(\"공지방\", \"공지입니다\")`는 API2 전용이므로 레거시 API에서 사용할 수 없다.",
+      "answer": 3
+    },
+    {
+      "id": 46,
+      "category": "제대로 수정한 코드 찾기",
+      "question": "메신저봇R v0.7.41-alpha에서 모듈을 만들며 아래처럼 작성했더니 로딩/문법 오류가 난다.\n\n```node_modules/utils.js\nexport function add(a, b) { return a + b; }\n```\n\n이 문제를 해결하는 방법으로 옳은 것을 모두 고르시오.\n\n```보기\nⓐ 파일 확장자를 `.mjs`로 바꾸고(`utils.mjs`), 그에 맞게 `import`/`export`를 사용한다.\nⓑ 메신저봇R에서는 ESM을 지원하지 않으므로 CommonJS로 변경한다.\nⓒ `global_modules/`에 두면 ESM/CJS 구분 없이 자동으로 해결된다.\nⓓ 파일 위치를 `modules/`로 이동시킨다.\n```\n\n1. ⓐ\n2. ⓑⓒ\n3. ⓐⓓ\n4. ⓑⓒⓓ",
+      "answer": 1
+    },
+    {
+      "id": 47,
+      "category": "제대로 수정한 코드 찾기",
+      "question": "카카오톡에서 오픈채팅 답장(스레드/댓글) 형태로 온 메시지에 마찬가지로 댓글로 답장하기 위해서는 코드를 어떻게 수정해야 하는가?\n\n```\nconst bot = BotManager.getCurrentBot();\nbot.addListener(Event.MESSAGE, (msg) => {\n  msg.reply(msg.content);\n});\n```\n\n1. 메신저봇 0.7.41-alpha.02에서는 자동으로 스레드에 반응하므로, 코드는 유지하고 버전을 업데이트한다.\n2. ```\nconst bot = BotManager.getCurrentBot();\nbot.addListener(Event.MESSAGE, (msg) => {\n  msg.replyThread(msg.content);\n});\n```\n3. ```\nconst bot = BotManager.getCurrentBot();\nbot.addListener(Event.MESSAGE, (msg) => {\n  msg.reply(msg.content, msg.threadId || null);\n});\n```\n4. 스레드 댓글은 `MESSAGE`, `COMMAND` 이벤트를 호출하지 않으므로 `Event.NOTIFICATION_POSTED`에서 `notification(sbn)`을 직접 파싱하는 방식으로 수정한다.",
+      "answer": 4
+    },
+    {
+      "id": 53,
+      "category": "API2 Message/Command 객체 프로퍼티 문제",
+      "question": "다음 중 API2 메시지 이벤트의 파라미터인 `msg`의 필드에 대한 설명으로 틀린 것은?\n\n1. `isDebugRoom`: 메신저봇R 내의 디버깅 룸인지 여부\n2. `isGroupChat`: 3명 이상이 참여 가능한 단체 채팅방인지 여부\n3. `isMention`: 나를 멘션한 메시지인지 여부\n4. `isMultiChat`: 듀얼 메신저 등의 복제된 앱에서 온 메시지인지 여부",
+      "answer": 3
+    },
+    {
+      "id": 56,
+      "category": "API2 Message/Command 객체 프로퍼티 문제",
+      "question": "다음 중 API2 메시지 이벤트의 `msg.image`에 대한 설명으로 틀린 것은?\n\n1. 수신한 이미지 파일에 대한 정보를 담고 있다.\n2. `getBase64()` 메소드로 이미지 정보를 문자열로 받을 수 있다.\n3. `getBitmap()` 메소드로 이미지 정보를 `android.graphics.Bitmap`으로 받을 수 있다.\n4. 레거시 API의 `ImageDB`에 비해 지원하는 메소드가 현저히 적다.",
+      "answer": 1
+    },
+    {
+      "id": 57,
+      "category": "API2 Message/Command 객체 프로퍼티 문제",
+      "question": "다음 중 API2 명령어 이벤트의 파라미터인 `cmd`의 요소에 대한 설명으로 옳은 것은?\n\n1. `cmd.args`는 메시지를 공백 단위로 나눈 것으로, 줄바꿈은 나누지 않는다.\n2. `cmd.command`는 전체 메시지에서 1번째 글자부터 1번째 공백 이전까지의 문자열이다.\n3. `cmd.prefix`로 현재 설정된 접두사를 확인할 수 있다.\n4. `cmd`에는 number형의 값이 2개 존재한다.",
+      "answer": 1
+    },
+    {
+      "id": 64,
+      "category": "API2 객체 문제",
+      "question": "`Broadcast` 객체에 대한 설명으로 옳은 것을 모두 고르시오.\n\n1. 적절한 권한 부여 시 `Broadcast.send(name, value)`는 OS 전역 브로드캐스트로 송신되어 다른 앱에서도 수신할 수 있다.\n2. `Broadcast.register(name, handler, reason?)`으로 특정 이벤트 이름에 대한 리스너를 등록할 수 있다.\n3. 등록 해제를 위해 `Broadcast.unregister(name, handler)`를 사용할 수 있다.\n4. `Broadcast`는 메시지 수신 이벤트처럼 자동 발생하나, 명확성을 위해 `send()`를 호출하는 것이 권장된다.",
+      "answer": 3
+    },
+    {
+      "id": 66,
+      "category": "API2 객체 문제",
+      "question": "다음 중 `Database` 객체에 대한 설명으로 틀린 것은?\n\n1. 스크립트 로컬 폴더의 `/Database` 폴더 내 데이터를 조작한다.\n2. 총 5개의 메소드를 지원한다.\n3. `read`/`write` 메소드로 문자열을 읽거나 쓸 수 있다.\n4. `readObject`/`writeObject` 메소드로 객체를 읽거나 쓸 수 있다.",
+      "answer": 3
+    },
+    {
+      "id": 68,
+      "category": "API2 객체 문제",
+      "question": "다음 중 `GlobalLog` 객체에 대한 설명으로 틀린 것은?\n\n1. 레거시 API에서는 제공되지 않는다.\n2. 일반 로그, 디버그 로그, 에러 로그, 경고 로그를 지원한다.\n3. 각 메소드는 `GlobalLog.info`, `GlobalLog.i` 처럼 단축 메소드를 지원한다.\n4. `GlobalLog.clear()`로 모든 글로벌 로그를 삭제할 수 있다. 여기에는 다른 스크립트에서 생성한 글로벌 로그도 포함된다.",
+      "answer": 2
+    },
+    {
+      "id": 71,
+      "category": "레거시 API response 파라미터 문제",
+      "question": "다음 중 메신저봇R 0.7.42-alpha.02+에서 `response` 함수의 모든 파라미터를 올바른 순서로 정렬한 것은?\n\n1. `room, msg, sender, isGroupChat, replier, imageDB, packageName`\n2. `room, msg, sender, isGroupChat, replier. imageDB, packageName, threadId`\n3. `room, msg, sender, isGroupChat, replier, imageDB, packageName, isMention, logId, channelId, userHash`\n4. `room, msg, sender, isGroupChat, replier, imageDB, packageName, threadId, isMention, channelId, logId, userHash`",
+      "answer": 3
+    },
+    {
+      "id": 72,
+      "category": "레거시 API response 파라미터 문제",
+      "question": "다음 중 메신저봇R 0.7.39a에서 `response` 함수의 모든 파라미터를 올바른 순서로 정렬한 것은?\n\n1. `room, msg, sender, isGroupChat, replier. imageDB, packageName, threadId`\n2. `room, msg, sender, isGroupChat, replier, imageDB, packageName`\n3. `room, msg, sender, isGroupChat, replier, imageDB, packageName, isMention, logId, channelId, userHash`\n4. `room, msg, sender, isGroupChat, replier, imageDB, packageName, isMention, channelId, logId, userHash`",
+      "answer": 2
+    },
+    {
+      "id": 73,
+      "category": "레거시 API response 파라미터 문제",
+      "question": "다음 중 레거시 API의 `replier` 객체의 메소드로 틀린 것은?\n\n1. `replier.reply(msg: string) => boolean`\n2. `replier.reply(room: string, msg: string, showToast?: boolean=false) => boolean`\n3. `replier.markAsRead(room?: string, packageName?: string) => boolean`\n4. `replyDelayed(msg: string, delay: number) => void`",
+      "answer": 1
+    },
+    {
+      "id": 81,
+      "category": "레거시 API 객체/이벤트 리스너 문제",
+      "question": "다음 중 메신저봇R 레거시 API에서 지원되지 않는 이벤트 리스너는?\n\n1. `response(room, msg, sender, isGroupChat, replier, ...)`\n2. `onStartCompile()`\n3. `onNotificationPosted(sbn, sm)`\n4. `secondTick()`\n5. `onStart()`",
+      "answer": 4
+    },
+    {
+      "id": 84,
+      "category": "레거시 API 객체/이벤트 리스너 문제",
+      "question": "메신저봇 v0.7.39a / 레거시 API에서 `Bridge` 객체에 대한 설명으로 옳은 것은?\n\n1. `Bridge`는 `getScopeOf()`와 `isAllowed()`만 존재한다.\n2. `Bridge`는 `evalInScript()`와 `callFunctionOf()`까지 기본 제공한다.\n3. `Bridge`는 Android `BroadcastReceiver` 기반 IPC로만 동작한다.\n4. `Bridge`는 API2에서만 제공되고 레거시에서는 존재하지 않는다.",
+      "answer": 1
+    },
+    {
+      "id": 88,
+      "category": "레거시 API 객체/이벤트 리스너 문제",
+      "question": "레거시 API의 `onNotificationPosted(x, y)`에서 전달되는 `y`의 메소드를 `z`라고 하자. `z`의 시그니처/반환 타입으로 옳은 것은?\n\n1. `z(packageName: string, room: string): void`\n2. `z(room: string, action?: android.app.Notification.Action): boolean`\n3. `z(packageName: string, room: string, action?: android.app.Notification.Action): boolean`\n4. `z(roomId: bigint): boolean`",
+      "answer": 1
+    },
+    {
+      "id": 92,
+      "category": "코드 요구사항 구현 코드 찾기",
+      "question": "요구사항:\n- API2, 메신저봇R v0.7.40+에서 정상적으로 동작한다.\n- `android.os.Build.MODEL` 값을 가져와 `msg.reply()`로 출력한다.\n\n아래 코드 후보 중 요구사항을 만족하는 코드의 개수는?\n\n```ⓐ\nconst bot = BotManager.getCurrentBot();\n\nbot.addListener(Event.MESSAGE, (msg) => {\n    msg.reply(android.os.Build.MODEL);\n});\n```\n\n```ⓑ\nconst bot = BotManager.getCurrentBot();\n\nbot.addListener(Event.MESSAGE, (msg) => {\n    const Build = Java.type(\"android.os.Build\");\n    msg.reply(String(Build.MODEL));\n});\n```\n\n```ⓒ\nimportPackage(android.os);\n\nconst bot = BotManager.getCurrentBot();\nbot.addListener(Event.MESSAGE, (msg) => {\n    msg.reply(String(Build.MODEL));\n});\n```\n\n```ⓓ\nconst bot = BotManager.getCurrentBot();\n\nbot.addListener(Event.MESSAGE, (msg) => {\n    const Build = java.lang.Build;\n    msg.reply(String(Build.MODEL));\n});\n```\n\n1. 1\n2. 2\n3. 3\n4. 4",
+      "answer": 1
+    },
+    {
+      "id": 97,
+      "category": "코드 요구사항 구현 코드 찾기",
+      "question": "요구사항:\n- 메신저봇R 0.7.41-alpha 환경이다.\n- `!dm <room> <text>`를 입력 받으면 `room`에 `text`를 전송한다.\n- 세션이 없으면 사용자에게 `\"세션 없음: 해당 방에서 봇 계정으로 먼저 메시지를 받아야 합니다\"`라고 안내해야 한다.\n\n아래 코드 후보 중 요구사항을 모두 만족하는 것을 고르시오.\n\n1. ```\nconst bot = BotManager.getCurrentBot();\nbot.setCommandPrefix(\"!\");\n\nbot.addListener(Event.COMMAND, (cmd) => {\n    if (cmd.command !== \"dm\") return;\n    const room = cmd.args[0];\n    const text = cmd.args.slice(1).join(\" \");\n    bot.send(room, text, succeeded => {\n        if (succeeded) cmd.reply(\"보냈습니다\");\n        else cmd.reply(\"세션 없음: 해당 방에서 봇 계정으로 먼저 메시지를 받아야 합니다\");\n    });\n});\n```\n\n2. ```\nconst bot = BotManager.getCurrentBot();\nbot.setCommandPrefix(\"!\");\n\nbot.addListener(Event.COMMAND, (cmd) => {\n    if (cmd.command !== \"dm\") return;\n\n    const room = cmd.args[0];\n    const text = cmd.args.slice(1).join(\" \");\n\n    return bot.send(room, text) ?\n        cmd.reply(\"보냈습니다\") : \n        cmd.reply(\"세션 없음: 해당 방에서 봇 계정으로 먼저 메시지를 받아야 합니다\");\n});\n```\n\n3. ```\nconst bot = BotManager.getCurrentBot();\nbot.setCommandPrefix(\"!\");\n\nbot.addListener(Event.COMMAND, (cmd) => {\n    if (cmd.command !== \"dm\") return;\n\n    const room = cmd.args[0];\n    const text = cmd.args.slice(1).join(\" \");\n\n    if (!Api.canReply(room)) {\n        cmd.reply(\"세션 없음: 해당 방에서 봇 계정으로 먼저 메시지를 받아야 합니다\");\n        return;\n    }\n    Api.replyRoom(room, text);\n    cmd.reply(\"보냈습니다\");\n});\n```\n\n4. ```\nconst bot = BotManager.getCurrentBot();\nbot.setCommandPrefix(\"!\");\n\nbot.addListener(Event.COMMAND, (cmd) => {\n    if (cmd.command !== \"dm\") return;\n\n    const room = cmd.args[0];\n    const text = cmd.args.slice(1).join(\" \");\n\n    try {\n        bot.send(room, text);\n        cmd.reply(\"보냈습니다\");\n    } catch (e) {\n        cmd.reply(\"세션 없음: 해당 방에서 봇 계정으로 먼저 메시지를 받아야 합니다\");\n    }\n});\n```",
+      "answer": 2
+    },
+    {
+      "id": 100,
+      "category": "코드 요구사항 구현 코드 찾기",
+      "question": "요구사항:\n- 단톡방에서 누가 들어오거나 나가는 것을 감지해 환영/작별 메시지를 보낸다.\n- 카카오톡 DB 접근 없이 알림 기반만으로 구현해야 한다.\n\n아래 보기 중 요구사항에 대한 구현으로 가장 적절한 것은?\n\n1. ```\nbot.addListener(Event.SYSTEM, noti => {\n    if (noti.type === \"join\") noti.reply(\"환영!\");\n    if (noti.type === \"leave\") noti.reply(\"안녕!\");\n});\n```\n\n2. ```\nbot.addListener(Event.NOTIFICATION_POSTED, (sbn) => {\n    if (sbn.getPackageName() !== \"com.kakao.talk\") return;\n    const notification = sbn.getNotification();\n    if (notification.actions === null) return;\n\n    const extra = notification.extras;\n    const msgBundle = messages[messages.length - 1];\n    const text = msgBundle.getString(\"text\");\n    const sender = msgBundle.getString(\"sender\");\n    const room = extra.getString(\"android.subText\") || sender\n\n    if (text.includes(\"들어왔습니다\")) bot.send(room, \"환영!\");\n    else if (text.includes(\"나갔습니다\")) bot.send(room, \"안녕!\");\n});\n```\n\n3. ```\nbot.addListener(Event.JOIN, event => {\n    event.reply(\"환영!\");\n});\n\nbot.addListener(Event.LEAVE, event => {\n    event.reply(\"안녕!\");\n});\n```\n\n4. 알림 기반으로는 불가능하다.",
+      "answer": 4
+    }
+  ]
+}

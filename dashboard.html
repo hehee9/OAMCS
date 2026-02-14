@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OAMCS Dashboard</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, 'Segoe UI', sans-serif; background: #0f1117; color: #e1e4e8; line-height: 1.5; }
+
+/* ── 헤더 ── */
+.header { background: #161b22; border-bottom: 1px solid #30363d; padding: 16px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.header h1 { font-size: 20px; font-weight: 600; white-space: nowrap; }
+.file-input-wrap { position: relative; }
+.file-input-wrap input[type="file"] { display: none; }
+.file-input-wrap label { display: inline-block; padding: 6px 16px; background: #238636; color: #fff; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500; }
+.file-input-wrap label:hover { background: #2ea043; }
+.meta-info { font-size: 13px; color: #8b949e; margin-left: auto; }
+
+/* ── 드래그 오버레이 ── */
+.drag-overlay { display: none; position: fixed; inset: 0; background: rgba(35,134,54,.15); border: 3px dashed #238636; z-index: 999; align-items: center; justify-content: center; font-size: 22px; color: #238636; }
+.drag-overlay.active { display: flex; }
+
+/* ── 컨테이너 ── */
+.container { max-width: 1400px; margin: 0 auto; padding: 20px 24px; }
+.section { margin-bottom: 28px; }
+.section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.section-head h2 { font-size: 16px; font-weight: 600; }
+
+/* ── 컨트롤 ── */
+.controls { display: flex; gap: 6px; flex-wrap: wrap; }
+.btn { padding: 4px 12px; background: #21262d; border: 1px solid #30363d; border-radius: 6px; color: #c9d1d9; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: #58a6ff; color: #58a6ff; }
+.btn.active { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+
+/* ── 모델 필터 ── */
+.filter-bar { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; }
+.filter-bar .filter-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.filter-bar .filter-head span { font-size: 13px; font-weight: 600; }
+.filter-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.filter-list label { display: flex; align-items: center; gap: 4px; font-size: 12px; padding: 3px 10px; background: #21262d; border: 1px solid #30363d; border-radius: 4px; cursor: pointer; user-select: none; }
+.filter-list label:hover { border-color: #484f58; }
+.filter-list label.checked { background: #1f6feb22; border-color: #1f6feb; }
+.filter-list input[type="checkbox"] { accent-color: #1f6feb; }
+
+/* ── 모델 요약 막대 차트 (세로) ── */
+.summary-chart { display: flex; gap: 6px; overflow-x: auto; padding: 10px 12px 120px 40px; position: relative; }
+.summary-col { display: flex; flex-direction: column; align-items: center; min-width: 44px; flex: 1 1 0; max-width: 80px; cursor: pointer; }
+.summary-col:hover .summary-bar { filter: brightness(1.3); }
+.summary-pct { font-size: 12px; font-weight: 700; white-space: nowrap; margin-bottom: 4px; }
+.summary-bar-wrap { width: 100%; height: 300px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.summary-bar { width: 100%; border-radius: 4px 4px 0 0; min-height: 4px; transition: height .3s, filter .2s; }
+.summary-name-wrap { width: 100%; height: 0; position: relative; overflow: visible; }
+.summary-name { position: absolute; top: 6px; right: 50%; transform: rotate(-45deg); transform-origin: right top; font-size: 11px; white-space: nowrap; color: #c9d1d9; line-height: 1.3; text-align: right; }
+
+/* ── 막대 차트 공통 ── */
+.bar-chart { max-height: 600px; overflow-y: auto; }
+.bar-row { display: flex; align-items: center; gap: 8px; padding: 3px 0; border-bottom: 1px solid #21262d; }
+.bar-label { flex: 0 0 80px; font-size: 12px; text-align: right; color: #8b949e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-track { flex: 1; height: 20px; background: #21262d; border-radius: 4px; position: relative; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; transition: width .3s; display: flex; align-items: center; padding-left: 6px; font-size: 11px; font-weight: 600; color: #fff; min-width: fit-content; }
+.bar-row:hover { background: #1c2028; }
+
+/* ── 카테고리 차트 ── */
+.cat-row { margin-bottom: 16px; }
+.cat-label { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.cat-label small { font-weight: 400; color: #8b949e; }
+.cat-bars { display: flex; flex-direction: column; gap: 3px; }
+.cat-bar-row { display: flex; align-items: center; gap: 8px; }
+.cat-bar-name { flex: 0 0 200px; font-size: 11px; color: #8b949e; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cat-bar-track { flex: 1; height: 16px; background: #21262d; border-radius: 3px; position: relative; }
+.cat-bar-fill { height: 100%; border-radius: 3px; display: flex; align-items: center; padding-left: 5px; font-size: 10px; font-weight: 600; color: #fff; }
+
+/* ── 상세 테이블 ── */
+.detail-wrap { overflow-x: auto; }
+.detail-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.detail-table th, .detail-table td { padding: 6px 10px; border: 1px solid #21262d; text-align: center; white-space: nowrap; }
+.detail-table th { background: #161b22; position: sticky; top: 0; z-index: 2; cursor: pointer; user-select: none; }
+.detail-table th:hover { color: #58a6ff; }
+.detail-table tr:hover td { background: #1c2028; }
+.cell-correct { background: #23844633; color: #3fb950; font-weight: 600; }
+.cell-wrong { background: #da363333; color: #f85149; }
+.cell-noans { background: #8b949e22; color: #8b949e; }
+.cell-fail { background: #d2992233; color: #d29922; }
+
+/* ── 툴팁 ── */
+.tooltip { display: none; position: absolute; background: #1c2028; border: 1px solid #30363d; border-radius: 6px; padding: 8px 12px; font-size: 11px; z-index: 100; pointer-events: none; white-space: pre-line; max-width: 320px; }
+
+/* ── 빈 상태 ── */
+.empty-state { text-align: center; padding: 80px 20px; color: #484f58; }
+.empty-state p { font-size: 15px; margin-bottom: 12px; }
+
+/* ── 스크롤바 ── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #0f1117; }
+::-webkit-scrollbar-thumb { background: #30363d; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #484f58; }
+</style>
+</head>
+<body>
+
+<div class="drag-overlay" id="dragOverlay">JSON 파일을 여기에 놓으세요</div>
+
+<div class="header">
+  <h1>OAMCS Dashboard</h1>
+  <div class="file-input-wrap">
+    <input type="file" id="fileInput" accept=".json">
+    <label for="fileInput">JSON 파일 열기</label>
+  </div>
+  <div class="meta-info" id="metaInfo"></div>
+</div>
+
+<div class="container" id="app">
+  <div class="empty-state" id="emptyState">
+    <p>results.json 파일을 열거나 드래그하세요</p>
+  </div>
+
+  <div id="dashboard" style="display:none">
+
+    <!-- 모델 필터 -->
+    <div class="filter-bar">
+      <div class="filter-head">
+        <span>모델 필터</span>
+        <button class="btn" onclick="toggleAllModels(true)">전체 선택</button>
+        <button class="btn" onclick="toggleAllModels(false)">전체 해제</button>
+      </div>
+      <div class="filter-list" id="filterList"></div>
+    </div>
+
+    <!-- 모델 요약 -->
+    <div class="section">
+      <div class="section-head">
+        <h2>모델 요약</h2>
+        <div class="controls" id="modelSortBtns">
+          <button class="btn active" data-sort="default" onclick="setModelSort('default')">기본</button>
+          <button class="btn" data-sort="name" onclick="setModelSort('name')">가나다</button>
+          <button class="btn" data-sort="accuracy" onclick="setModelSort('accuracy')">정답률</button>
+        </div>
+      </div>
+      <div class="summary-chart" id="summaryCards"></div>
+    </div>
+
+    <!-- 문항별 정답률 -->
+    <div class="section">
+      <div class="section-head">
+        <h2>문항별 정답률</h2>
+        <div class="controls" id="qSortBtns">
+          <button class="btn active" data-sort="number" onclick="setQuestionSort('number')">번호순</button>
+          <button class="btn" data-sort="acc-asc" onclick="setQuestionSort('acc-asc')">정답률 ↑</button>
+          <button class="btn" data-sort="acc-desc" onclick="setQuestionSort('acc-desc')">정답률 ↓</button>
+        </div>
+      </div>
+      <div class="bar-chart" id="questionChart"></div>
+    </div>
+
+    <!-- 카테고리별 정답률 -->
+    <div class="section">
+      <div class="section-head">
+        <h2>카테고리별 정답률</h2>
+        <div class="controls" id="catViewBtns">
+          <button class="btn active" data-view="category" onclick="setCategoryView('category')">카테고리별</button>
+          <button class="btn" data-view="model" onclick="setCategoryView('model')">모델별</button>
+        </div>
+        <div class="controls" id="catSortBtns">
+          <button class="btn active" data-sort="default" onclick="setCategorySort('default')">기본</button>
+          <button class="btn" data-sort="accuracy" onclick="setCategorySort('accuracy')">정답률</button>
+        </div>
+      </div>
+      <div id="categoryChart"></div>
+    </div>
+
+    <!-- 문항 상세 테이블 -->
+    <div class="section">
+      <div class="section-head">
+        <h2>문항 상세</h2>
+      </div>
+      <div class="detail-wrap" style="max-height:600px; overflow:auto;">
+        <table class="detail-table" id="detailTable"></table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+// ─── 상수 ───
+const CATEGORIES = [
+  { range: [1, 10],   label: "메봇R/카톡봇 기본 문제" },
+  { range: [11, 20],  label: "버전 별 Rhino JS / Graal JS 지원 문제" },
+  { range: [21, 30],  label: "레거시/API2 공통 객체 문제" },
+  { range: [31, 40],  label: "코드 목록 중 정상/비정상 찾기" },
+  { range: [41, 50],  label: "제대로 수정한 코드 찾기" },
+  { range: [51, 60],  label: "API2 Message/Command 객체 프로퍼티 문제" },
+  { range: [61, 70],  label: "API2 객체 문제" },
+  { range: [71, 80],  label: "레거시 API response 파라미터 문제" },
+  { range: [81, 90],  label: "레거시 API 객체/이벤트 리스너 문제" },
+  { range: [91, 100], label: "코드 요구사항 구현 코드 찾기" }
+];
+
+// ─── 상태 ───
+let DATA = null;
+let selectedModels = new Set();
+let modelOrder = [];       // 원본 순서
+let modelSortMode = 'default';
+let questionSortMode = 'number';
+let detailSortCol = 'number';
+let detailSortAsc = true;
+let categorySortMode = 'default';
+let categoryViewMode = 'category';
+
+// ─── 색상 유틸 ───
+function accColor(pct) {
+  // 빨강(0%) → 노랑(50%) → 초록(100%)
+  const r = pct < 50 ? 220 : Math.round(220 - (pct - 50) * 3.6);
+  const g = pct < 50 ? Math.round(60 + pct * 3.2) : 200;
+  const b = 50;
+  return `rgb(${r},${g},${b})`;
+}
+
+function modelColor(name) {
+  const families = [
+    [n => n.startsWith('GPT-5'), 210],
+    [n => /^o\d/.test(n),        270],
+    [n => n.startsWith('GPT-4'), 170],
+    [n => n.includes('Pro'),       0],
+    [n => n.includes('Flash Lite') || n.includes('flash-lite'), 55],
+    [n => n.includes('Flash') || n.includes('flash'),           30],
+  ];
+  const hue = (families.find(([test]) => test(name)) || [, 200])[1];
+  return `hsl(${hue}, 65%, 55%)`;
+}
+
+// ─── 프롬프트 모델 판별 & 대각선 패턴 ───
+function isPrompted(name) { return name.includes(' ['); }
+const STRIPE_BG = 'repeating-linear-gradient(45deg,transparent,transparent 4px,rgba(255,255,255,.18) 4px,rgba(255,255,255,.18) 8px)';
+
+// ─── 결과 키 (model_name + prompt_file → summary 키) ───
+function resultKey(r) {
+  if (r.prompt_file) {
+    const stem = r.prompt_file.replace(/\\/g, '/').split('/').pop().replace(/\.[^.]+$/, '');
+    return `${r.model_name} [${stem}]`;
+  }
+  return r.model_name;
+}
+
+// ─── 카테고리 유틸 ───
+function getCategoryLabel(qNum) {
+  for (const c of CATEGORIES) {
+    if (qNum >= c.range[0] && qNum <= c.range[1]) return c.label;
+  }
+  return '';
+}
+
+// ─── 파일 로드 ───
+document.getElementById('fileInput').addEventListener('change', e => {
+  if (e.target.files[0]) loadFile(e.target.files[0]);
+});
+
+// 드래그&드롭
+document.addEventListener('dragover', e => { e.preventDefault(); document.getElementById('dragOverlay').classList.add('active'); });
+document.addEventListener('dragleave', e => { if (e.relatedTarget === null) document.getElementById('dragOverlay').classList.remove('active'); });
+document.addEventListener('drop', e => {
+  e.preventDefault();
+  document.getElementById('dragOverlay').classList.remove('active');
+  const f = e.dataTransfer.files[0];
+  if (f && f.name.endsWith('.json')) loadFile(f);
+});
+
+function loadFile(file) {
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      DATA = JSON.parse(e.target.result);
+      init();
+    } catch (err) {
+      alert('JSON 파싱 실패: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
+// 페이지 로드 시 results.json 자동 로드 시도
+fetch('results.json')
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(json => { DATA = json; init(); })
+  .catch(() => {});  // 파일 없으면 무시 (수동 로드 대기)
+
+// ─── 초기화 ───
+function init() {
+  document.getElementById('emptyState').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'block';
+
+  // 메타 정보
+  const meta = DATA.metadata || {};
+  const benchmark = meta.benchmark || 'OAMCS';
+  document.querySelector('.header h1').textContent = `${benchmark} Dashboard`;
+  document.title = `${benchmark} Dashboard`;
+  document.getElementById('metaInfo').textContent =
+    `${meta.timestamp || ''} | 모델 ${(meta.models_used || []).length}개 | 문제 ${meta.total_questions || '?'}개`;
+
+  // 모델 순서 (summary 키 순서)
+  modelOrder = Object.keys(DATA.summary || {});
+  selectedModels = new Set(modelOrder);
+
+  buildFilter();
+  renderAll();
+}
+
+// ─── 필터 ───
+function buildFilter() {
+  const list = document.getElementById('filterList');
+  list.innerHTML = '';
+  modelOrder.forEach(name => {
+    const lbl = document.createElement('label');
+    lbl.className = 'checked';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = true;
+    cb.dataset.model = name;
+    cb.addEventListener('change', () => {
+      if (cb.checked) { selectedModels.add(name); lbl.classList.add('checked'); }
+      else { selectedModels.delete(name); lbl.classList.remove('checked'); }
+      renderAll();
+    });
+    lbl.appendChild(cb);
+    lbl.appendChild(document.createTextNode(' ' + name));
+    list.appendChild(lbl);
+  });
+}
+
+function toggleAllModels(on) {
+  const cbs = document.querySelectorAll('#filterList input[type="checkbox"]');
+  cbs.forEach(cb => {
+    cb.checked = on;
+    const name = cb.dataset.model;
+    if (on) { selectedModels.add(name); cb.parentElement.classList.add('checked'); }
+    else { selectedModels.delete(name); cb.parentElement.classList.remove('checked'); }
+  });
+  renderAll();
+}
+
+// ─── 정렬 ───
+function setModelSort(mode) {
+  modelSortMode = mode;
+  document.querySelectorAll('#modelSortBtns .btn').forEach(b => b.classList.toggle('active', b.dataset.sort === mode));
+  renderSummaryCards();
+}
+
+function setQuestionSort(mode) {
+  questionSortMode = mode;
+  document.querySelectorAll('#qSortBtns .btn').forEach(b => b.classList.toggle('active', b.dataset.sort === mode));
+  renderQuestionChart();
+}
+
+function setCategorySort(mode) {
+  categorySortMode = mode;
+  document.querySelectorAll('#catSortBtns .btn').forEach(b => b.classList.toggle('active', b.dataset.sort === mode));
+  renderCategoryChart();
+}
+
+function setCategoryView(mode) {
+  categoryViewMode = mode;
+  document.querySelectorAll('#catViewBtns .btn').forEach(b => b.classList.toggle('active', b.dataset.view === mode));
+  renderCategoryChart();
+}
+
+function getActiveModels() {
+  let models = modelOrder.filter(m => selectedModels.has(m));
+  if (modelSortMode === 'name') {
+    models.sort((a, b) => a.localeCompare(b, 'ko'));
+  } else if (modelSortMode === 'accuracy') {
+    models.sort((a, b) => (DATA.summary[b]?.accuracy || 0) - (DATA.summary[a]?.accuracy || 0));
+  }
+  return models;
+}
+
+// ─── 전체 렌더 ───
+function renderAll() {
+  renderSummaryCards();
+  renderQuestionChart();
+  renderCategoryChart();
+  renderDetailTable();
+}
+
+// ─── 모델명 줄바꿈 (우선순위: 대괄호 전 > 괄호 전 > 괄호 후 > 쉼표 > 띄어쓰기) ───
+function formatModelName(name) {
+  // 1. 대괄호 전 공백에서 줄바꿈
+  const bracketIdx = name.indexOf(' [');
+  if (bracketIdx > 0) {
+    return formatModelName(name.substring(0, bracketIdx)) + '<br>' + name.substring(bracketIdx + 1);
+  }
+
+  if (name.length <= 20) return name;
+  const parenIdx = name.indexOf('(');
+  if (parenIdx === -1) return name;
+  const base = name.substring(0, parenIdx).trim();
+  const params = name.substring(parenIdx);
+
+  // 2. 닫는 괄호 뒤 공백에서 줄바꿈
+  const closeSpaceIdx = params.indexOf(') ');
+  if (closeSpaceIdx >= 0) {
+    return base + '<br>' + params.substring(0, closeSpaceIdx + 1) + '<br>' + params.substring(closeSpaceIdx + 2);
+  }
+
+  // 3. 괄호 내 쉼표에서 줄바꿈 (긴 경우)
+  if (params.length > 20) {
+    const commaIdx = params.indexOf(',');
+    if (commaIdx > 0) {
+      return base + '<br>' + params.substring(0, commaIdx + 1)
+             + '<br>' + params.substring(commaIdx + 1).trim();
+    }
+  }
+  return base + '<br>' + params;
+}
+
+// ─── 모델 요약 (세로 막대 그래프) ───
+function renderSummaryCards() {
+  const wrap = document.getElementById('summaryCards');
+  wrap.innerHTML = '';
+  const models = getActiveModels();
+  const tooltip = document.getElementById('tooltip');
+
+  models.forEach((name) => {
+    const s = DATA.summary[name] || {};
+    const acc = s.accuracy != null ? s.accuracy : 0;
+    const color = modelColor(name);
+    const barHeight = (acc / 100) * 300;
+
+    const formatted = formatModelName(name);
+    const extraLines = (formatted.match(/<br>/g) || []).length;
+    const nameOffset = extraLines * 5;
+
+    const col = document.createElement('div');
+    col.className = 'summary-col';
+    col.innerHTML = `
+      <div class="summary-bar-wrap">
+        <div class="summary-pct" style="color:${accColor(acc)}">${acc}%</div>
+        <div class="summary-bar" style="height:${barHeight}px;background:${color}${isPrompted(name) ? `;background-image:${STRIPE_BG}` : ''}"></div>
+      </div>
+      <div class="summary-name-wrap">
+        <div class="summary-name" style="right:calc(50% + ${nameOffset}px)">${formatted}</div>
+      </div>
+    `;
+
+    col.addEventListener('mouseenter', e => {
+      const cost = (s.estimated_cost_usd || 0).toFixed(4);
+      let lines = [`<b>${name}</b>`, `정답: ${s.correct || 0}/${s.total || 0} (${acc}%)`];
+      if (s.failed) lines.push(`실패: ${s.failed}`);
+      if (s.no_answer) lines.push(`미추출: ${s.no_answer}`);
+      lines.push(`비용: $${cost}`);
+      tooltip.innerHTML = lines.join('\n');
+      tooltip.style.display = 'block';
+    });
+    col.addEventListener('mousemove', e => {
+      tooltip.style.left = Math.min(e.pageX + 12, window.innerWidth - 340) + 'px';
+      tooltip.style.top = (e.pageY + 12) + 'px';
+    });
+    col.addEventListener('mouseleave', () => { tooltip.style.display = 'none'; });
+
+    wrap.appendChild(col);
+  });
+
+  // 커트라인 (데이터셋별 합격/우수 기준)
+  const benchmark = (DATA.metadata?.benchmark || 'OAMCS').toLowerCase();
+  const cutlines = benchmark.includes('expert') ? [{pct: 65, label: '합격'}, {pct: 80, label: '우수'}]
+    : benchmark.includes('hard') ? [{pct: 70, label: '합격'}, {pct: 85, label: '우수'}]
+    : [{pct: 75, label: '합격'}, {pct: 90, label: '우수'}];
+  cutlines.map((c, i) => ({...c, color: i === 0 ? '#d29922' : '#3fb950'})).forEach(({pct, label, color}) => {
+    const top = 10 + (1 - pct / 100) * 300;
+    const line = document.createElement('div');
+    line.style.cssText = `position:absolute;left:0;top:${top}px;width:${wrap.scrollWidth}px;border-top:2px dashed ${color};pointer-events:none;z-index:1;`;
+    const tag = document.createElement('span');
+    tag.style.cssText = `position:absolute;right:4px;top:-15px;font-size:10px;color:${color};font-weight:600;`;
+    tag.textContent = `${label} ${pct}`;
+    line.appendChild(tag);
+    wrap.appendChild(line);
+  });
+}
+
+// ─── 문항별 정답률 ───
+function renderQuestionChart() {
+  const wrap = document.getElementById('questionChart');
+  wrap.innerHTML = '';
+  const models = getActiveModels();
+  if (models.length === 0) { wrap.innerHTML = '<div style="padding:20px;color:#484f58">선택된 모델이 없습니다</div>'; return; }
+
+  // 문항별 데이터 수집
+  const results = DATA.results || [];
+  const qMap = {};  // qNum -> { model -> result }
+  results.forEach(r => {
+    const key = resultKey(r);
+    if (!selectedModels.has(key)) return;
+    if (!qMap[r.question_number]) qMap[r.question_number] = {};
+    qMap[r.question_number][key] = r;
+  });
+
+  // 문항 목록
+  let qNums = Object.keys(qMap).map(Number).sort((a, b) => a - b);
+
+  // 정답률 계산
+  const qAcc = {};
+  qNums.forEach(q => {
+    const entries = qMap[q];
+    let correct = 0, total = 0;
+    models.forEach(m => {
+      if (entries[m]) { total++; if (entries[m].is_correct) correct++; }
+    });
+    qAcc[q] = total > 0 ? (correct / total * 100) : 0;
+  });
+
+  // 정렬
+  if (questionSortMode === 'acc-asc') qNums.sort((a, b) => qAcc[a] - qAcc[b]);
+  else if (questionSortMode === 'acc-desc') qNums.sort((a, b) => qAcc[b] - qAcc[a]);
+
+  const tooltip = document.getElementById('tooltip');
+
+  qNums.forEach(q => {
+    const acc = qAcc[q];
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+
+    const catLabel = getCategoryLabel(q);
+    row.innerHTML = `
+      <div class="bar-label" title="${q}번 - ${catLabel}">${q}번</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${Math.max(acc, 2)}%;background:${accColor(acc)}">${acc.toFixed(0)}%</div>
+      </div>
+    `;
+
+    // 툴팁
+    row.addEventListener('mouseenter', e => {
+      const entries = qMap[q] || {};
+      let lines = [`<b>${q}번</b> (${catLabel})\n`];
+      models.forEach(m => {
+        const r = entries[m];
+        if (!r) return;
+        const mark = r.is_correct === true ? 'O' : r.is_correct === false ? 'X' : '?';
+        const color = r.is_correct === true ? '#3fb950' : r.is_correct === false ? '#f85149' : '#8b949e';
+        lines.push(`<span style="color:${color}">${mark}</span> ${m} (${r.extracted_answer ?? '-'})`);
+      });
+      tooltip.innerHTML = lines.join('\n');
+      tooltip.style.display = 'block';
+    });
+    row.addEventListener('mousemove', e => {
+      tooltip.style.left = Math.min(e.pageX + 12, window.innerWidth - 340) + 'px';
+      tooltip.style.top = (e.pageY + 12) + 'px';
+    });
+    row.addEventListener('mouseleave', () => { tooltip.style.display = 'none'; });
+
+    wrap.appendChild(row);
+  });
+}
+
+function categoryColor(catIdx) {
+  return `hsl(${catIdx * 36}, 55%, 50%)`;
+}
+
+// ─── 카테고리별 정답률 ───
+function renderCategoryChart() {
+  const wrap = document.getElementById('categoryChart');
+  wrap.innerHTML = '';
+  const models = getActiveModels();
+  if (models.length === 0) { wrap.innerHTML = '<div style="padding:20px;color:#484f58">선택된 모델이 없습니다</div>'; return; }
+
+  const results = DATA.results || [];
+
+  // 모델×카테고리 정답률 미리 계산
+  function getAcc(modelName, cat) {
+    const catResults = results.filter(r =>
+      resultKey(r) === modelName &&
+      r.question_number >= cat.range[0] &&
+      r.question_number <= cat.range[1]
+    );
+    const total = catResults.length;
+    const correct = catResults.filter(r => r.is_correct === true).length;
+    return { total, correct, acc: total > 0 ? (correct / total * 100) : 0 };
+  }
+
+  if (categoryViewMode === 'model') {
+    // ── 모델별 뷰: 모델이 그룹, 카테고리가 막대 ──
+    models.forEach(m => {
+      const catDiv = document.createElement('div');
+      catDiv.className = 'cat-row';
+
+      const labelDiv = document.createElement('div');
+      labelDiv.className = 'cat-label';
+      labelDiv.textContent = m;
+      catDiv.appendChild(labelDiv);
+
+      const barsDiv = document.createElement('div');
+      barsDiv.className = 'cat-bars';
+
+      let catEntries = CATEGORIES.map((cat, ci) => ({ cat, ci, ...getAcc(m, cat) }));
+      if (categorySortMode === 'accuracy') {
+        catEntries.sort((a, b) => b.acc - a.acc);
+      }
+
+      catEntries.forEach(({ cat, ci, total, correct, acc }) => {
+        const barRow = document.createElement('div');
+        barRow.className = 'cat-bar-row';
+        barRow.innerHTML = `
+          <div class="cat-bar-name" title="${cat.label}">${cat.label}</div>
+          <div class="cat-bar-track">
+            <div class="cat-bar-fill" style="width:${Math.max(acc, 1)}%;background:${categoryColor(ci)}${isPrompted(m) ? `;background-image:${STRIPE_BG}` : ''}">${acc.toFixed(0)}% (${correct}/${total})</div>
+          </div>
+        `;
+        barsDiv.appendChild(barRow);
+      });
+
+      catDiv.appendChild(barsDiv);
+      wrap.appendChild(catDiv);
+    });
+  } else {
+    // ── 카테고리별 뷰 (기본) ──
+    CATEGORIES.forEach(cat => {
+      const catDiv = document.createElement('div');
+      catDiv.className = 'cat-row';
+
+      // 각 모델의 정답률 계산
+      let modelEntries = models.map(m => ({ name: m, ...getAcc(m, cat) }));
+
+      // 평균 정답률
+      const avgAcc = modelEntries.length > 0
+        ? modelEntries.reduce((sum, e) => sum + e.acc, 0) / modelEntries.length : 0;
+
+      const labelDiv = document.createElement('div');
+      labelDiv.className = 'cat-label';
+      labelDiv.innerHTML = `${cat.label} <small>(${cat.range[0]}~${cat.range[1]}번)</small> <small style="color:${accColor(avgAcc)}">평균 ${avgAcc.toFixed(0)}%</small>`;
+      catDiv.appendChild(labelDiv);
+
+      // 정답률순 정렬
+      if (categorySortMode === 'accuracy') {
+        modelEntries.sort((a, b) => b.acc - a.acc);
+      }
+
+      const barsDiv = document.createElement('div');
+      barsDiv.className = 'cat-bars';
+
+      modelEntries.forEach(({ name, total, correct, acc }) => {
+        const barRow = document.createElement('div');
+        barRow.className = 'cat-bar-row';
+        barRow.innerHTML = `
+          <div class="cat-bar-name" title="${name}">${name}</div>
+          <div class="cat-bar-track">
+            <div class="cat-bar-fill" style="width:${Math.max(acc, 1)}%;background:${modelColor(name)}${isPrompted(name) ? `;background-image:${STRIPE_BG}` : ''}">${acc.toFixed(0)}% (${correct}/${total})</div>
+          </div>
+        `;
+        barsDiv.appendChild(barRow);
+      });
+
+      catDiv.appendChild(barsDiv);
+      wrap.appendChild(catDiv);
+    });
+  }
+}
+
+// ─── 상세 테이블 ───
+function renderDetailTable() {
+  const table = document.getElementById('detailTable');
+  table.innerHTML = '';
+  const models = getActiveModels();
+  const results = DATA.results || [];
+
+  // 헤더
+  const thead = document.createElement('thead');
+  const hr = document.createElement('tr');
+  const fixedCols = [
+    { key: 'number', label: '번호' },
+    { key: 'category', label: '카테고리' },
+    { key: 'answer', label: '정답' }
+  ];
+  fixedCols.forEach(col => {
+    const th = document.createElement('th');
+    th.textContent = col.label + (detailSortCol === col.key ? (detailSortAsc ? ' ▲' : ' ▼') : '');
+    th.addEventListener('click', () => {
+      if (detailSortCol === col.key) detailSortAsc = !detailSortAsc;
+      else { detailSortCol = col.key; detailSortAsc = true; }
+      renderDetailTable();
+    });
+    hr.appendChild(th);
+  });
+  models.forEach(m => {
+    const th = document.createElement('th');
+    th.textContent = m;
+    th.title = m;
+    th.style.maxWidth = '120px';
+    th.style.overflow = 'hidden';
+    th.style.textOverflow = 'ellipsis';
+    hr.appendChild(th);
+  });
+  // 정답률 열
+  const thAcc = document.createElement('th');
+  thAcc.textContent = '정답률' + (detailSortCol === 'acc' ? (detailSortAsc ? ' ▲' : ' ▼') : '');
+  thAcc.addEventListener('click', () => {
+    if (detailSortCol === 'acc') detailSortAsc = !detailSortAsc;
+    else { detailSortCol = 'acc'; detailSortAsc = false; }
+    renderDetailTable();
+  });
+  hr.appendChild(thAcc);
+  thead.appendChild(hr);
+  table.appendChild(thead);
+
+  // 데이터 수집
+  const qMap = {};
+  results.forEach(r => {
+    const key = resultKey(r);
+    if (!selectedModels.has(key)) return;
+    if (!qMap[r.question_number]) qMap[r.question_number] = { answer: r.correct_answer, models: {} };
+    qMap[r.question_number].models[key] = r;
+  });
+
+  let qNums = Object.keys(qMap).map(Number);
+
+  // 정답률 계산
+  const qAcc = {};
+  qNums.forEach(q => {
+    let correct = 0, total = 0;
+    models.forEach(m => {
+      const r = qMap[q]?.models[m];
+      if (r) { total++; if (r.is_correct) correct++; }
+    });
+    qAcc[q] = total > 0 ? (correct / total * 100) : 0;
+  });
+
+  // 정렬
+  if (detailSortCol === 'number') qNums.sort((a, b) => detailSortAsc ? a - b : b - a);
+  else if (detailSortCol === 'category') qNums.sort((a, b) => { const d = getCategoryLabel(a).localeCompare(getCategoryLabel(b), 'ko'); return detailSortAsc ? d : -d; });
+  else if (detailSortCol === 'answer') qNums.sort((a, b) => { const d = (qMap[a]?.answer || 0) - (qMap[b]?.answer || 0); return detailSortAsc ? d : -d; });
+  else if (detailSortCol === 'acc') qNums.sort((a, b) => detailSortAsc ? qAcc[a] - qAcc[b] : qAcc[b] - qAcc[a]);
+
+  // 바디
+  const tbody = document.createElement('tbody');
+  qNums.forEach(q => {
+    const tr = document.createElement('tr');
+    // 번호
+    const tdNum = document.createElement('td');
+    tdNum.textContent = q;
+    tr.appendChild(tdNum);
+    // 카테고리
+    const tdCat = document.createElement('td');
+    tdCat.textContent = getCategoryLabel(q);
+    tdCat.style.textAlign = 'left';
+    tdCat.style.fontSize = '11px';
+    tr.appendChild(tdCat);
+    // 정답
+    const tdAns = document.createElement('td');
+    tdAns.textContent = qMap[q]?.answer ?? '';
+    tr.appendChild(tdAns);
+
+    // 모델별 결과
+    models.forEach(m => {
+      const td = document.createElement('td');
+      const r = qMap[q]?.models[m];
+      if (!r) {
+        td.textContent = '-';
+        td.className = 'cell-noans';
+      } else if (!r.success) {
+        td.textContent = 'ERR';
+        td.className = 'cell-fail';
+        td.title = r.error_message || '';
+      } else if (r.extracted_answer == null) {
+        td.textContent = '?';
+        td.className = 'cell-noans';
+      } else if (r.is_correct) {
+        td.textContent = r.extracted_answer;
+        td.className = 'cell-correct';
+      } else {
+        td.textContent = r.extracted_answer;
+        td.className = 'cell-wrong';
+      }
+      tr.appendChild(td);
+    });
+
+    // 정답률
+    const tdAcc = document.createElement('td');
+    const acc = qAcc[q];
+    tdAcc.textContent = acc.toFixed(0) + '%';
+    tdAcc.style.color = accColor(acc);
+    tdAcc.style.fontWeight = '600';
+    tr.appendChild(tdAcc);
+
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+}
+</script>
+</body>
+</html>

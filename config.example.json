@@ -1,0 +1,260 @@
+{
+  "problems_file": "문제 목록/OAMCS-Full.json",
+  "api_keys": {
+    "openai": "YOUR_OPENAI_API_KEY",
+    "google": "YOUR_GOOGLE_API_KEY"
+  },
+  "models": [
+    {
+      "name": "GPT-5.2 (medium)",
+      "api_type": "openai",
+      "model_id": "gpt-5.2",
+      "price": {"input": 1.75, "output": 14.0},
+      "max_tokens": 128000,
+      "rate_limit_rpm": 10,
+      "reasoning_effort": "medium",
+      "priority": 90
+    },
+    {
+      "name": "GPT-5.2 (Instant)",
+      "api_type": "openai",
+      "model_id": "gpt-5.2",
+      "price": {"input": 1.75, "output": 14.0},
+      "max_tokens": 128000,
+      "rate_limit_rpm": 10,
+      "reasoning_effort": "none",
+      "priority": 90
+    },
+    {
+      "name": "GPT-5.1 (medium)",
+      "api_type": "openai",
+      "model_id": "gpt-5.1",
+      "price": {"input": 1.25, "output": 10.0},
+      "max_tokens": 128000,
+      "rate_limit_rpm": 10,
+      "reasoning_effort": "medium",
+      "priority": 70
+    },
+    {
+      "name": "GPT-5.1 Chat",
+      "api_type": "openai",
+      "model_id": "gpt-5.1-chat-latest",
+      "price": {"input": 1.25, "output": 10.0},
+      "max_tokens": 16384,
+      "rate_limit_rpm": 10,
+      "priority": 50
+    },
+    {
+      "name": "GPT-5 mini (high)",
+      "api_type": "openai",
+      "model_id": "gpt-5-mini",
+      "price": {"input": 0.25, "output": 2.0},
+      "max_tokens": 128000,
+      "rate_limit_rpm": 20,
+      "reasoning_effort": "high",
+      "priority": 70
+    },
+    {
+      "name": "GPT-5 nano (high)",
+      "api_type": "openai",
+      "model_id": "gpt-5-nano",
+      "price": {"input": 0.05, "output": 0.4},
+      "max_tokens": 128000,
+      "rate_limit_rpm": 20,
+      "reasoning_effort": "high",
+      "priority": 70
+    },
+    {
+      "name": "o1 (medium)",
+      "api_type": "openai",
+      "model_id": "o1",
+      "price": {"input": 15.0, "output": 60.0},
+      "max_tokens": 100000,
+      "rate_limit_rpm": 10,
+      "reasoning_effort": "medium",
+      "priority": 70
+    },
+    {
+      "name": "o3 (medium)",
+      "api_type": "openai",
+      "model_id": "o3",
+      "price": {"input": 2.0, "output": 8.0},
+      "max_tokens": 100000,
+      "rate_limit_rpm": 10,
+      "reasoning_effort": "medium",
+      "priority": 70
+    },
+    {
+      "name": "o3-mini (high)",
+      "api_type": "openai",
+      "model_id": "o3-mini",
+      "price": {"input": 1.1, "output": 4.4},
+      "max_tokens": 100000,
+      "rate_limit_rpm": 20,
+      "reasoning_effort": "high",
+      "supports_vision": false,
+      "priority": 70
+    },
+    {
+      "name": "o4-mini (high)",
+      "api_type": "openai",
+      "model_id": "o4-mini",
+      "price": {"input": 1.1, "output": 4.4},
+      "max_tokens": 100000,
+      "rate_limit_rpm": 20,
+      "reasoning_effort": "high",
+      "priority": 70
+    },
+    {
+      "name": "GPT-4.1",
+      "api_type": "openai",
+      "model_id": "gpt-4.1",
+      "price": {"input": 2.0, "output": 8.0},
+      "max_tokens": 32768,
+      "rate_limit_rpm": 30,
+      "priority": 50
+    },
+    {
+      "name": "GPT-4.1 mini",
+      "api_type": "openai",
+      "model_id": "gpt-4.1-mini",
+      "price": {"input": 0.4, "output": 1.6},
+      "max_tokens": 32768,
+      "rate_limit_rpm": 30,
+      "priority": 50
+    },
+    {
+      "name": "GPT-4.1 nano",
+      "api_type": "openai",
+      "model_id": "gpt-4.1-nano",
+      "price": {"input": 0.1, "output": 0.4},
+      "max_tokens": 32768,
+      "rate_limit_rpm": 30,
+      "priority": 50
+    },
+    {
+      "name": "GPT-4o",
+      "api_type": "openai",
+      "model_id": "gpt-4o-2024-11-20",
+      "price": {"input": 2.5, "output": 10.0},
+      "max_tokens": 16384,
+      "rate_limit_rpm": 10,
+      "priority": 50
+    },
+    {
+      "name": "GPT-4o mini",
+      "api_type": "openai",
+      "model_id": "gpt-4o-mini",
+      "price": {"input": 0.15, "output": 0.6},
+      "max_tokens": 16384,
+      "rate_limit_rpm": 20,
+      "priority": 50
+    },
+    {
+      "name": "Gemini 3 Pro (Preview, high)",
+      "api_type": "google",
+      "model_id": "gemini-3-pro-preview",
+      "price": {"input": 2.0, "output": 12.0},
+      "max_tokens": 65536,
+      "rate_limit_rpm": 10,
+      "thinking_level": "HIGH",
+      "priority": 80
+    },
+    {
+      "name": "Gemini 3 Pro (Preview, low)",
+      "api_type": "google",
+      "model_id": "gemini-3-pro-preview",
+      "price": {"input": 2.0, "output": 12.0},
+      "max_tokens": 65536,
+      "rate_limit_rpm": 10,
+      "thinking_level": "LOW",
+      "priority": 80
+    },
+    {
+      "name": "Gemini 2.5 Pro (32K Thinking)",
+      "api_type": "google",
+      "model_id": "gemini-2.5-pro",
+      "price": {"input": 1.25, "output": 10.0},
+      "max_tokens": 65536,
+      "rate_limit_rpm": 10,
+      "thinking_budget": 32768,
+      "priority": 80
+    },
+    {
+      "name": "Gemini 3 Flash (Preview, high)",
+      "api_type": "google",
+      "model_id": "gemini-3-flash-preview",
+      "price": {"input": 0.5, "output": 3.0},
+      "max_tokens": 65536,
+      "rate_limit_rpm": 200,
+      "thinking_level": "HIGH",
+      "priority": 55
+    },
+    {
+      "name": "Gemini 3 Flash (Preview, minimal)",
+      "api_type": "google",
+      "model_id": "gemini-3-flash-preview",
+      "price": {"input": 0.5, "output": 3.0},
+      "max_tokens": 65536,
+      "rate_limit_rpm": 200,
+      "thinking_level": "MINIMAL",
+      "priority": 55
+    },
+    {
+      "name": "Gemini 2.5 Flash (2025-09 Preview, 24K Thinking)",
+      "api_type": "google",
+      "model_id": "gemini-2.5-flash-preview-09-2025",
+      "price": {"input": 0.3, "output": 2.5},
+      "max_tokens": 65536,
+      "rate_limit_rpm": 10,
+      "thinking_budget": 24576,
+      "priority": 55
+    },
+    {
+      "name": "Gemini 2.5 Flash (2025-09 Preview, Non-Thinking)",
+      "api_type": "google",
+      "model_id": "gemini-2.5-flash-preview-09-2025",
+      "price": {"input": 0.3, "output": 2.5},
+      "max_tokens": 65536,
+      "rate_limit_rpm": 10,
+      "priority": 55
+    },
+    {
+      "name": "Gemini 2.5 Flash Lite (2025-09 Preview, 24K Thinking)",
+      "api_type": "google",
+      "model_id": "gemini-2.5-flash-lite-preview-09-2025",
+      "price": {"input": 0.1, "output": 0.4},
+      "max_tokens": 65536,
+      "rate_limit_rpm": 10,
+      "thinking_budget": 24576,
+      "priority": 50
+    },
+    {
+      "name": "Gemini 2.5 Flash Lite (2025-09 Preview, Non-Thinking)",
+      "api_type": "google",
+      "model_id": "gemini-2.5-flash-lite-preview-09-2025",
+      "price": {"input": 0.1, "output": 0.4},
+      "max_tokens": 65536,
+      "rate_limit_rpm": 10,
+      "priority": 50
+    },
+    {
+      "name": "Gemini 2.0 Flash",
+      "api_type": "google",
+      "model_id": "gemini-2.0-flash",
+      "price": {"input": 0.1, "output": 0.4},
+      "max_tokens": 8192,
+      "rate_limit_rpm": 10,
+      "priority": 50
+    },
+    {
+      "name": "Gemini 2.0 Flash Lite",
+      "api_type": "google",
+      "model_id": "gemini-2.0-flash-lite",
+      "price": {"input": 0.075, "output": 0.3},
+      "max_tokens": 8192,
+      "rate_limit_rpm": 10,
+      "priority": 50
+    }
+  ]
+}
